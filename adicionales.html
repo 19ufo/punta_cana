@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adicionales, Cotizaciones y Transporte · Punta Cana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="adicionales">
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/>
+            <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/>
+            <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Punta Cana · Bahia Principe</span>
+          <span class="brand-sub">Asesoría de Última Semana</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Checklist</a>
+        <a class="nav-link" href="inventario.html">Inventario &amp; Botiquín</a>
+        <a class="nav-link" href="agenda.html">Agenda &amp; Resort</a>
+        <a class="nav-link active" href="adicionales.html" aria-current="page">Adicionales &amp; Transporte</a>
+      </nav>
+
+      <div class="nav-status-pill" aria-live="polite">
+        <span class="nav-status-item">
+          <span class="nav-status-dot" aria-hidden="true"></span>
+          <span id="navChecklistPct">0% listo</span>
+        </span>
+        <span class="nav-status-divider" aria-hidden="true"></span>
+        <span class="nav-status-item">
+          <span class="nav-status-dot gold" aria-hidden="true"></span>
+          <span id="navBudgetTotal">$0 USD</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Editorial Adicionales -->
+    <section class="hero">
+      <svg class="hero-botanical" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path d="M120 220C120 155 135 95 190 40M120 220C115 160 85 110 35 65M120 140C155 115 190 112 225 125M120 130C88 100 55 95 15 108" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="185" cy="48" rx="34" ry="12" transform="rotate(-35 185 48)" fill="currentColor"/>
+        <ellipse cx="145" cy="70" rx="36" ry="11" transform="rotate(-55 145 70)" fill="currentColor"/>
+        <ellipse cx="52" cy="74" rx="34" ry="11" transform="rotate(32 52 74)" fill="currentColor"/>
+      </svg>
+
+      <div class="hero-content" style="grid-template-columns:1.6fr 0.8fr;">
+        <div>
+          <span class="hero-eyebrow">Cotizador &amp; Proveedores Verificados</span>
+          <span class="trip-date-chip">Lun 14 – Vie 18 Dic</span>
+          <h1>Adicionales, <em>Compras Faltantes</em> y Transporte Legal</h1>
+          <p class="hero-desc">
+            Un hotel Todo Incluido cubre comida, bebidas y alojamiento, pero aún hay piezas clave que conviene cotizar aparte: traslado seguro desde el aeropuerto PUJ, asistencia médica, datos móviles, básicos de playa y excursiones opcionales. Ajusta precios y marca lo que ya tengas listo.
+          </p>
+        </div>
+
+        <div class="hero-stats-card" style="text-align:left;">
+          <div class="hero-progress-label" style="margin-bottom:6px;">Ruta Aeropuerto → Hotel</div>
+          <strong style="font-size:1.15rem; display:block; color:#FFFFFF; margin-bottom:6px;">PUJ ⇄ Escape Ambar</strong>
+          <p style="font-size:0.84rem; color:rgba(255,255,255,0.82);">
+            <strong>Llegada Lun 14:</strong> 17:32 (Wingo 7024) · <strong>Recogida Vie 18:</strong> 10:00–10:15 AM (Wingo 7027 sale 13:46). Trayecto ~25–35 min con operadores legales verificados.
+          </p>
+        </div>
+      </div>
+
+      <div class="personalize-bar">
+        <div class="control-group">
+          <label class="control-label" for="subHotelSelect">Tu hotel dentro del complejo Bahia Principe</label>
+          <select id="subHotelSelect" class="control-select"></select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Viajeros</span>
+          <div class="stepper">
+            <button type="button" id="travelersDec" aria-label="Disminuir viajeros">−</button>
+            <span class="stepper-val" id="travelersCount">2</span>
+            <button type="button" id="travelersInc" aria-label="Aumentar viajeros">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="currencySelect">Moneda de conversión</label>
+          <select id="currencySelect" class="control-select"></select>
+        </div>
+      </div>
+
+      <div class="subhotel-note" id="subHotelNote"></div>
+    </section>
+
+    <!-- Resumen de Cotización en Vivo -->
+    <section class="section" aria-labelledby="summary-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Presupuesto Estimado en Tiempo Real</div>
+          <h2 class="section-title" id="summary-heading">Resumen de Cotización de Adicionales</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm no-print" id="printBudgetBtn">Imprimir Cotización / PDF</button>
+      </div>
+
+      <div class="budget-layout">
+        <div class="summary-hero-card">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:10px;">Cálculo dinámico para <span id="bkTravelersLabel">2 viajeros</span></span>
+            <div class="summary-totals-row">
+              <div>
+                <div class="summary-big-label">Total Estimado del Grupo</div>
+                <div class="summary-big-value" id="summaryTotalUsd">$0 USD</div>
+                <div class="summary-local-value" id="summaryTotalLocal"></div>
+              </div>
+              <div>
+                <div class="summary-big-label">Promedio por Persona</div>
+                <div class="summary-big-value" id="summaryPerPersonUsd">$0 USD</div>
+                <div class="summary-local-value" id="summaryPerPersonLocal"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-split-bar">
+            <div class="split-pill">
+              <span>Pendiente por comprar / reservar</span>
+              <strong id="summaryPendingUsd">$0 USD</strong>
+            </div>
+            <div class="split-pill">
+              <span>Ya comprado / reservado</span>
+              <strong id="summaryBoughtUsd">$0 USD</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card breakdown-card">
+          <div>
+            <h3 style="font-size:1.38rem; margin-bottom:14px;">Desglose por Categoría</h3>
+            <div class="breakdown-list">
+              <div class="breakdown-row">
+                <span>Transporte Aeropuerto PUJ</span>
+                <strong id="bkTransportUsd">$0 USD</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Esenciales previos al viaje</span>
+                <strong id="bkEssentialsUsd">$0 USD</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Excursiones y extras</span>
+                <strong id="bkExcursionsUsd">$0 USD</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="rate-row" id="exchangeRateBox" style="display:none;">
+            <span>Tasa editable (1 USD =</span>
+            <input type="number" id="exchangeRateInput" step="any" min="0.01" aria-label="Tasa de cambio">
+            <strong id="rateCurrencyCode">COP</strong><span>)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo de Transporte Legal Aeropuerto PUJ -->
+    <section class="section" id="transporte" aria-labelledby="transport-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Módulo de Transporte Verificado</div>
+          <h2 class="section-title" id="transport-heading">Traslado Seguro Aeropuerto PUJ ⇄ Bahia Principe</h2>
+          <p class="section-subtitle">
+            Estos 5 proveedores son legales, operan con seguimiento de vuelo y tienen excelentes reseñas de viajeros hacia el complejo Bahia Principe. Recuerda: el precio es <strong>por vehículo privado</strong> (1 a 6 pasajeros), no por persona.
+          </p>
+        </div>
+      </div>
+
+      <div class="transport-controls">
+        <div class="segmented" role="group" aria-label="Tipo de trayecto">
+          <button type="button" class="segmented-btn active" id="btnTripRound">Ida y Vuelta (Recomendado)</button>
+          <button type="button" class="segmented-btn" id="btnTripOneWay">Solo Ida</button>
+        </div>
+
+        <div class="transport-custom-box">
+          <label class="checkbox-inline" style="gap:8px;">
+            <span>Cotización exacta (USD):</span>
+            <input type="number" min="0" step="1" class="mini-usd-input" id="transportCustomUsd" aria-label="Precio exacto del transporte en USD">
+          </label>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="transportBookedCb">
+            <span>Ya tengo el transporte reservado</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="providers-grid" id="transportProvidersGrid"></div>
+
+      <div class="advisor-alert" role="note">
+        <div class="advisor-alert-icon" aria-hidden="true">!</div>
+        <div>
+          <h3>Advertencia clave para viajeros sin experiencia en el Aeropuerto de Punta Cana (PUJ)</h3>
+          <ul>
+            <li><strong>Evita pedir Uber al llegar al aeropuerto PUJ:</strong> Por conflictos con sindicatos locales de transporte, los conductores de Uber suelen cancelar en la terminal o pedirte que salgas caminando con maletas hasta la vía principal.</li>
+            <li><strong>Plan B si no reservaste online:</strong> Utiliza únicamente la ventanilla oficial de <strong>taxis amarillos autorizados dentro de PUJ</strong> (tarifa fija aproximada de $35–$50 USD solo ida a Bávaro). Aun así, reservar antes con Civitatis, DAT, Amstar o Cocotours es mucho más tranquilo porque te esperan con cartel y no tienes que negociar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulo Esenciales por Comprar -->
+    <section class="section" id="esenciales" aria-labelledby="essentials-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Básicos Recomendados</div>
+          <h2 class="section-title" id="essentials-heading">Lo que Falta por Comprar Antes de Subir al Avión</h2>
+          <p class="section-subtitle">
+            Activa o desactiva cada elemento según lo que ya tengas, ajusta el precio a lo que cotices y márcalo como comprado conforme avances.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote-grid" id="essentialsQuoteGrid"></div>
+    </section>
+
+    <!-- Módulo Excursiones y Extras Opcionales -->
+    <section class="section" id="excursiones" aria-labelledby="excursions-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Experiencias Opcionales</div>
+          <h2 class="section-title" id="excursions-heading">Excursiones Populares y Extras en Punta Cana</h2>
+          <p class="section-subtitle">
+            Están apagadas por defecto para no inflar tu presupuesto base. Enciende el interruptor de las que te gustaría hacer para ver cuánto suman.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote-grid" id="excursionsQuoteGrid"></div>
+
+      <!-- Agregar Gasto Personalizado -->
+      <div class="card inline-add-card no-print" style="margin-top:20px;">
+        <h3 style="font-size:1.35rem; margin-bottom:12px;">Agregar otra compra o cotización personal</h3>
+        <form id="customQuoteForm" class="inline-form-grid">
+          <div class="field-group">
+            <label class="field-label" for="customQuoteName">Concepto</label>
+            <input type="text" id="customQuoteName" class="input-control" placeholder="Ej. Maleta documentada adicional o cena especial" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customQuoteCategory">Sección</label>
+            <select id="customQuoteCategory" class="input-control">
+              <option value="esenciales">Esenciales previos</option>
+              <option value="excursiones">Excursiones y extras</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customQuoteType">Cobro</label>
+            <select id="customQuoteType" class="input-control">
+              <option value="per_group">Por grupo / viaje</option>
+              <option value="per_person">Por persona</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customQuotePrice">USD $</label>
+            <input type="number" id="customQuotePrice" class="input-control" min="0" step="1" placeholder="40" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1; justify-self:start;">+ Agregar a mi cotización</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Cotizador Punta Cana · Bahia Principe</strong> — Valores referenciales en USD (2025–2026); confirma la tarifa final en la web de cada proveedor.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-primary btn-sm">← Checklist</a>
+        <a href="inventario.html" class="btn btn-secondary btn-sm">Inventario y Botiquín →</a>
+        <a href="agenda.html" class="btn btn-gold btn-sm">Ver Agenda 5 Días →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

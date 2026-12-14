@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario, Botiquín y Bloqueador Solar · Punta Cana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="inventario">
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/>
+            <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/>
+            <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Punta Cana · Bahia Principe</span>
+          <span class="brand-sub">Asesoría de Última Semana</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Checklist</a>
+        <a class="nav-link active" href="inventario.html" aria-current="page">Inventario &amp; Botiquín</a>
+        <a class="nav-link" href="agenda.html">Agenda &amp; Resort</a>
+        <a class="nav-link" href="adicionales.html">Adicionales &amp; Transporte</a>
+      </nav>
+
+      <div class="nav-status-pill" aria-live="polite">
+        <span class="nav-status-item">
+          <span class="nav-status-dot" aria-hidden="true"></span>
+          <span id="navChecklistPct">0% listo</span>
+        </span>
+        <span class="nav-status-divider" aria-hidden="true"></span>
+        <span class="nav-status-item">
+          <span class="nav-status-dot gold" aria-hidden="true"></span>
+          <span id="navBudgetTotal">$0 USD</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Editorial Inventario -->
+    <section class="hero">
+      <svg class="hero-botanical" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path d="M120 220C120 155 135 95 190 40M120 220C115 160 85 110 35 65M120 140C155 115 190 112 225 125M120 130C88 100 55 95 15 108" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="185" cy="48" rx="34" ry="12" transform="rotate(-35 185 48)" fill="currentColor"/>
+        <ellipse cx="145" cy="70" rx="36" ry="11" transform="rotate(-55 145 70)" fill="currentColor"/>
+        <ellipse cx="52" cy="74" rx="34" ry="11" transform="rotate(32 52 74)" fill="currentColor"/>
+      </svg>
+
+      <div class="hero-content">
+        <div>
+          <span class="hero-eyebrow">Penúltimo Día de Compras</span>
+          <span class="trip-date-chip">Lun 14 – Vie 18 Dic</span>
+          <h1>Inventario de Maleta, <em>Botiquín</em> y Bloqueador</h1>
+          <p class="hero-desc">
+            Tu lista práctica para salir hoy a la farmacia sin olvidar nada clave. Separa qué te falta comprar hoy de lo que ya empacaste, qué protector solar elegir y qué medicamentos cubren los problemas más comunes en Punta Cana.
+          </p>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="hero-progress-head">
+            <span class="hero-progress-label">Maleta Empacada</span>
+            <span class="hero-progress-pct" id="invPackedPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="invPackedBar"></div>
+          </div>
+          <div class="hero-meta-grid">
+            <div class="hero-meta-box">
+              <strong id="invToBuyCount">0 por comprar</strong>
+              <span>Compras pendientes hoy</span>
+            </div>
+            <div class="hero-meta-box">
+              <strong id="invPackedCount">0 / 0</strong>
+              <span>Artículos empacados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Personaliza tu Viaje -->
+      <div class="personalize-bar">
+        <div class="control-group">
+          <label class="control-label" for="subHotelSelect">Tu hotel dentro del complejo Bahia Principe</label>
+          <select id="subHotelSelect" class="control-select"></select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Viajeros</span>
+          <div class="stepper">
+            <button type="button" id="travelersDec" aria-label="Disminuir viajeros">−</button>
+            <span class="stepper-val" id="travelersCount">2</span>
+            <button type="button" id="travelersInc" aria-label="Aumentar viajeros">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="currencySelect">Moneda de referencia</label>
+          <select id="currencySelect" class="control-select"></select>
+        </div>
+      </div>
+
+      <div class="subhotel-note" id="subHotelNote"></div>
+    </section>
+
+    <!-- Regla de Oro de Equipaje -->
+    <div class="bag-rule-banner" role="note">
+      <div class="bag-rule-card mano">
+        <div class="bag-rule-title">Tarifa Wingo: SOLO Equipaje de Cabina (Sin Bodega)</div>
+        <p class="bag-rule-text">
+          <strong>¡Alerta crítica!</strong> Tus vuelos Wingo 7024/7027 <strong>NO incluyen equipaje facturado</strong>. Todos los líquidos, cremas, bloqueador, aloe, repelente o perfume deben ir en envases de <strong>máximo 100 ml (3.4 oz)</strong> dentro de 1 bolsa transparente resellable de 1 L (junto con medicamentos y Power Bank).
+        </p>
+      </div>
+      <div class="bag-rule-card bodega">
+        <div class="bag-rule-title">Acceso Rápido para la Llegada (Lun 14 · 17:32)</div>
+        <p class="bag-rule-text">
+          Llegas a Escape Ambar cerca de las 7:00 PM y tu cena en <strong>Portofino es a las 8:30 PM</strong>. Pon arriba del equipaje de cabina <strong>1 camisa, jean/pantalón y zapatos de cuero</strong>, más pasaportes, Check-Mig, 2 QR del E-Ticket y tarjetas de embarque (2.º email de Wingo).
+        </p>
+      </div>
+    </div>
+
+    <!-- Inventario Interactivo de Compras y Maleta -->
+    <section class="section" id="inventario" aria-labelledby="inv-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Lista de Compras Hoy + Empaque</div>
+          <h2 class="section-title" id="inv-heading">Tu Inventario Paso a Paso</h2>
+          <p class="section-subtitle">
+            Filtra por <strong>"Por comprar hoy"</strong> cuando vayas a la farmacia o tienda, y marca el cuadro izquierdo cuando ya lo metas en la maleta.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="inventoryFilters" role="group" aria-label="Filtrar inventario">
+          <button type="button" class="filter-pill active" data-filter="todos">Todos</button>
+          <button type="button" class="filter-pill" data-filter="comprar">Por comprar hoy</button>
+          <button type="button" class="filter-pill" data-filter="pendientes">Sin empacar</button>
+          <button type="button" class="filter-pill" data-filter="botiquin">Botiquín</button>
+          <button type="button" class="filter-pill" data-filter="solar">Solar y Piel</button>
+          <button type="button" class="filter-pill" data-filter="ropa">Ropa 5d/4n</button>
+          <button type="button" class="filter-pill" data-filter="playa-mano">Playa y Mano</button>
+          <button type="button" class="filter-pill" data-filter="mano">Solo Mano</button>
+          <button type="button" class="filter-pill" data-filter="bodega">Solo Bodega</button>
+        </div>
+
+        <div class="toolbar-actions no-print">
+          <button type="button" class="btn btn-secondary btn-sm" id="printInventoryBtn">Imprimir Lista / PDF</button>
+        </div>
+      </div>
+
+      <div class="inventory-sections" id="inventorySections"></div>
+
+      <!-- Agregar Artículo Personalizado -->
+      <div class="card inline-add-card no-print" style="margin-top:20px;">
+        <h3 style="font-size:1.35rem; margin-bottom:12px;">Agregar otro artículo o medicamento a tu inventario</h3>
+        <form id="customInventoryForm" class="inline-form-grid">
+          <div class="field-group">
+            <label class="field-label" for="customInvTitle">Artículo</label>
+            <input type="text" id="customInvTitle" class="input-control" placeholder="Ej. Lentes de repuesto o crema para el cabello" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customInvCategory">Sección</label>
+            <select id="customInvCategory" class="input-control">
+              <option value="botiquin">Botiquín Inteligente</option>
+              <option value="solar">Protección Solar y Piel</option>
+              <option value="ropa">Ropa 5d/4n</option>
+              <option value="playa-mano" selected>Playa y Mano</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customInvBag">Maleta</label>
+            <select id="customInvBag" class="input-control">
+              <option value="mano">Equipaje de Mano</option>
+              <option value="bodega">Maleta Bodega</option>
+              <option value="cualquiera" selected>Mano o Bodega</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customInvNeedBuy">Estado hoy</label>
+            <select id="customInvNeedBuy" class="input-control">
+              <option value="buy" selected>Por comprar hoy</option>
+              <option value="have">Ya lo tengo</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="grid-column: 1 / -1; justify-self:start;">+ Agregar al inventario</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Guía de Compra: Bloqueador Solar y Repelente -->
+    <section class="section" id="guia-bloqueador" aria-labelledby="sun-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Compra Inteligente en Farmacia</div>
+          <h2 class="section-title" id="sun-heading">Cuál Bloqueador Solar y Repelente Comprar Hoy</h2>
+          <p class="section-subtitle">
+            No compres cualquier protector: el sol del Caribe y la brisa de Playa Bávaro exigen características específicas para no quemarte el primer día.
+          </p>
+        </div>
+      </div>
+
+      <div id="sunscreenGuideContainer"></div>
+    </section>
+
+    <!-- Botiquín por Problemas de Salud Comunes -->
+    <section class="section" id="salud-botiquin" aria-labelledby="health-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Prevención en Viajes Todo Incluido</div>
+          <h2 class="section-title" id="health-heading">Botiquín Según los Problemas de Salud Más Comunes</h2>
+          <p class="section-subtitle">
+            Pensado específicamente para los imprevistos frecuentes en un resort de playa y excursiones marítimas.
+          </p>
+        </div>
+      </div>
+
+      <div class="health-grid" id="healthProblemsGrid"></div>
+
+      <div class="medical-disclaimer">
+        <strong>Nota responsable de tu asesor:</strong> Esta guía es informativa para malestares leves de viaje con productos habituales de venta libre. Si presentas alergias a algún fármaco, tomas medicación crónica o durante el viaje aparece fiebre alta, deshidratación severa o dolor intenso, consulta directamente al médico de turno en Bahia Principe o activa tu seguro de asistencia médica.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Inventario &amp; Botiquín · Punta Cana</strong> — Revisa tu lista una última vez antes de cerrar las maletas el domingo.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-secondary btn-sm">← Ver Checklist</a>
+        <a href="agenda.html" class="btn btn-gold btn-sm">Ver Agenda 5 Días →</a>
+        <a href="adicionales.html" class="btn btn-lagoon btn-sm">Transporte y Cotizaciones →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

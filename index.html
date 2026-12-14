@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist Última Semana · Punta Cana & Bahia Principe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checklist">
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/>
+            <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/>
+            <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Punta Cana · Bahia Principe</span>
+          <span class="brand-sub">Asesoría de Última Semana</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link active" href="index.html" aria-current="page">Checklist</a>
+        <a class="nav-link" href="inventario.html">Inventario &amp; Botiquín</a>
+        <a class="nav-link" href="agenda.html">Agenda &amp; Resort</a>
+        <a class="nav-link" href="adicionales.html">Adicionales &amp; Transporte</a>
+      </nav>
+
+      <div class="nav-status-pill" aria-live="polite">
+        <span class="nav-status-item">
+          <span class="nav-status-dot" aria-hidden="true"></span>
+          <span id="navChecklistPct">0% listo</span>
+        </span>
+        <span class="nav-status-divider" aria-hidden="true"></span>
+        <span class="nav-status-item">
+          <span class="nav-status-dot gold" aria-hidden="true"></span>
+          <span id="navBudgetTotal">$0 USD</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner Editorial -->
+    <section class="hero">
+      <svg class="hero-botanical" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path d="M120 220C120 155 135 95 190 40M120 220C115 160 85 110 35 65M120 140C155 115 190 112 225 125M120 130C88 100 55 95 15 108M120 175C160 165 195 170 220 190" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="185" cy="48" rx="34" ry="12" transform="rotate(-35 185 48)" fill="currentColor"/>
+        <ellipse cx="145" cy="70" rx="36" ry="11" transform="rotate(-55 145 70)" fill="currentColor"/>
+        <ellipse cx="198" cy="118" rx="32" ry="10" transform="rotate(10 198 118)" fill="currentColor"/>
+        <ellipse cx="52" cy="74" rx="34" ry="11" transform="rotate(32 52 74)" fill="currentColor"/>
+        <ellipse cx="38" cy="112" rx="30" ry="10" transform="rotate(-12 38 112)" fill="currentColor"/>
+      </svg>
+      <svg class="hero-botanical-left" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <path d="M120 220C120 155 135 95 190 40M120 220C115 160 85 110 35 65" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="185" cy="48" rx="34" ry="12" transform="rotate(-35 185 48)" fill="currentColor"/>
+        <ellipse cx="52" cy="74" rx="34" ry="11" transform="rotate(32 52 74)" fill="currentColor"/>
+      </svg>
+
+      <div class="hero-content">
+        <div>
+          <span class="hero-eyebrow">Bahia Principe Escape Ambar · Solo Adultos</span>
+          <span class="trip-date-chip">Wingo BOG ⇄ PUJ · 14–18 Dic · Solo Cabina</span>
+          <h1>Tu última semana hacia <em>Punta Cana</em>, sin estrés</h1>
+          <p class="hero-desc">
+            Respira tranquilo: tu guía ya está ajustada a <strong>Bahia Principe Escape Ambar</strong>, tus vuelos <strong>Wingo 7024/7027 (BOG ⇄ PUJ, sin equipaje facturado)</strong> y tus 4 cenas a la carta reservadas para que disfrutes el Todo Incluido desde el primer minuto.
+          </p>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="hero-progress-head">
+            <span class="hero-progress-label">Progreso de tu Checklist</span>
+            <span class="hero-progress-pct" id="heroProgressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="heroProgressBar"></div>
+          </div>
+          <div class="hero-meta-grid">
+            <div class="hero-meta-box">
+              <strong id="heroDoneCount">0 / 20</strong>
+              <span>Tareas completadas</span>
+            </div>
+            <div class="hero-meta-box">
+              <strong id="heroMandatoryLeft">0 pendientes</strong>
+              <span>Trámites obligatorios</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Personaliza tu Viaje -->
+      <div class="personalize-bar">
+        <div class="control-group">
+          <label class="control-label" for="subHotelSelect">Tu hotel dentro del complejo Bahia Principe</label>
+          <select id="subHotelSelect" class="control-select"></select>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Viajeros</span>
+          <div class="stepper">
+            <button type="button" id="travelersDec" aria-label="Disminuir viajeros">−</button>
+            <span class="stepper-val" id="travelersCount">2</span>
+            <button type="button" id="travelersInc" aria-label="Aumentar viajeros">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="currencySelect">Moneda de referencia</label>
+          <select id="currencySelect" class="control-select"></select>
+        </div>
+      </div>
+
+      <div class="subhotel-note" id="subHotelNote"></div>
+    </section>
+
+    <!-- Enlaces Oficiales Directos -->
+    <section class="section" aria-labelledby="links-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Accesos Directos Verificados</div>
+          <h2 class="section-title" id="links-heading">Enlaces Oficiales que Vas a Necesitar</h2>
+          <p class="section-subtitle">
+            Guarda estos accesos: nunca pagues por el E-Ticket dominicano ni descargues apps no oficiales.
+          </p>
+        </div>
+        <a class="btn btn-gold" href="adicionales.html#transporte">Ir a Transporte y Cotizaciones →</a>
+      </div>
+
+      <div class="quick-links-grid" id="quickLinksGrid"></div>
+    </section>
+
+    <!-- Checklist Cronológico -->
+    <section class="section" aria-labelledby="checklist-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Plan de Acción · Últimos 7 Días</div>
+          <h2 class="section-title" id="checklist-heading">Tu Checklist de Última Semana</h2>
+          <p class="section-subtitle">
+            Tu progreso se guarda automáticamente en este navegador y se sincroniza con la página de Adicionales.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="checklistFilters" role="group" aria-label="Filtrar tareas">
+          <button type="button" class="filter-pill active" data-filter="todos">Todas</button>
+          <button type="button" class="filter-pill" data-filter="pendientes">Pendientes</button>
+          <button type="button" class="filter-pill" data-filter="completados">Completadas</button>
+          <button type="button" class="filter-pill" data-filter="obligatorios">Obligatorias</button>
+          <button type="button" class="filter-pill" data-filter="tramites">Trámites</button>
+          <button type="button" class="filter-pill" data-filter="hotel">Hotel</button>
+          <button type="button" class="filter-pill" data-filter="equipaje">Equipaje</button>
+          <button type="button" class="filter-pill" data-filter="aeropuerto">Vuelo y PUJ</button>
+        </div>
+
+        <div class="toolbar-actions no-print">
+          <button type="button" class="btn btn-secondary btn-sm" id="printChecklistBtn">Imprimir / PDF</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetChecklistBtn">Reiniciar marcas</button>
+        </div>
+      </div>
+
+      <div class="stages-stack" id="checklistStages"></div>
+
+      <!-- Agregar Tarea Personalizada -->
+      <div class="card inline-add-card no-print" style="margin-top:20px;">
+        <h3 style="font-size:1.35rem; margin-bottom:12px;">¿Recordaste algo más por hacer o empacar?</h3>
+        <form id="customTaskForm" class="inline-form-grid">
+          <div class="field-group">
+            <label class="field-label" for="customTaskTitle">Nueva tarea personal</label>
+            <input type="text" id="customTaskTitle" class="input-control" placeholder="Ej. Comprar sandalias de agua o dejar llaves con familiar" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customTaskStage">Etapa</label>
+            <select id="customTaskStage" class="input-control">
+              <option value="tramites">Trámites y Documentos</option>
+              <option value="hotel">Hotel y Transporte</option>
+              <option value="equipaje" selected>Equipaje Inteligente</option>
+              <option value="aeropuerto">Últimas 48h y Vuelo</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customTaskPriority">Prioridad</label>
+            <select id="customTaskPriority" class="input-control">
+              <option value="obligatorio">Obligatorio</option>
+              <option value="recomendado" selected>Recomendado</option>
+              <option value="tip">Consejo Pro</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Agregar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Guías Rápidas para Primerizos -->
+    <section class="section" aria-labelledby="guides-heading">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Manual de Confianza</div>
+          <h2 class="section-title" id="guides-heading">Lo que Todo Primerizo Debe Saber en Bahia Principe</h2>
+          <p class="section-subtitle">
+            Haz clic en cada tarjeta para leer recomendaciones prácticas dentro del aeropuerto y el complejo.
+          </p>
+        </div>
+      </div>
+
+      <div class="guides-grid" id="firstTimerGuides"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Asesoría de Viaje Punta Cana · Bahia Principe</strong> — Las marcas y enlaces pertenecen a sus operadores oficiales.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="inventario.html" class="btn btn-primary btn-sm">Ir a Inventario y Botiquín →</a>
+        <a href="agenda.html" class="btn btn-gold btn-sm">Ver Agenda 5 Días →</a>
+        <a href="adicionales.html" class="btn btn-lagoon btn-sm">Adicionales y Transporte →</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
